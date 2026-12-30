@@ -3055,6 +3055,159 @@
       .rd-modal{padding:22px 18px}
     }
   </style>
+
+  <!-- ===== RD app style: products, cart, checkout, subscription, menu ===== -->
+  <style>
+    :root{--ui-mist:#F2F4F8;--ui-line:#DEE3EC;--ui-soft:#5B6780}
+    /* menu words readable over the dark banner */
+    nav:not(.scrolled) .nav-links a,nav:not(.scrolled) .brand-name{color:#fff}
+    nav:not(.scrolled) .nav-links a:hover{color:var(--amber)}
+    nav:not(.scrolled) .hamburger span{background:#fff}
+    .nav-cart-btn{background:#fff;border-color:transparent;border-radius:12px;padding:8px 14px}
+    nav.scrolled .nav-cart-btn{border-color:var(--ui-line)}
+    .cart-count{background:var(--amber);color:var(--navy);width:20px;height:20px;font-size:.68rem;font-weight:800}
+
+    /* products */
+    #products{background:var(--ui-mist)}
+    .filter-btn{background:#fff;border-color:transparent;color:var(--ui-soft);font-weight:700;font-size:.88rem;padding:10px 18px}
+    .filter-btn:hover{background:#fff;border-color:transparent;color:var(--navy)}
+    .filter-btn.active,.filter-btn.active:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+    .prod-card{display:flex;flex-direction:column;background:#fff;border:0;border-radius:22px;padding:12px;transition:opacity .7s,transform .7s}
+    .prod-card:hover{transform:none;box-shadow:none}
+    .prod-card:hover .prod-img img{transform:none}
+    .prod-img{border-radius:16px}
+    .prod-img.dual img:first-child{border-right:0}
+    .prod-badge{top:4px;left:4px;background:#FFF3D1;color:#8A5A00;text-transform:none;letter-spacing:0;font-size:.74rem;font-weight:800;padding:4px 11px}
+    .prod-body{flex:1;display:flex;flex-direction:column;padding:12px 6px 4px}
+    .prod-body h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.08rem;line-height:1.25}
+    .prod-desc{font-size:.86rem;line-height:1.5;color:var(--ui-soft);margin-bottom:14px}
+    .price-chips{margin-top:auto;margin-bottom:12px}
+    .price-chip,.price-chip:hover{display:inline-flex;align-items:center;min-height:38px;background:var(--ui-mist);border:2px solid transparent;border-radius:10px;padding:0 12px;font-size:.84rem;color:var(--navy)}
+    .price-chip.selected{background:#fff;border-color:var(--navy);color:var(--navy)}
+    .prod-price{font-weight:800;font-size:1.5rem;line-height:1;letter-spacing:-.02em;color:var(--navy);margin-bottom:14px}
+    .prod-ftr{flex-direction:row;flex-wrap:nowrap;gap:8px}
+    .prod-ftr .btn,.prod-step{flex:1 1 0;width:auto;min-width:0;min-height:46px;border-radius:12px;padding:0 6px;font-size:.88rem;font-weight:800}
+    .prod-ftr .btn:hover{transform:none}
+    .prod-ftr .btn-primary{background:var(--amber)}
+    .prod-ftr .btn-primary:hover{background:#FFB91F;filter:none}
+    .prod-ftr .btn-outline,.prod-ftr .btn-outline:hover{background:#fff;border:1.5px solid var(--ui-line);color:var(--navy)}
+    .prod-ftr .btn-outline:hover{border-color:var(--navy)}
+    .prod-step{display:none;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding:0}
+    .prod-step button,.cart-item-qty .qty-btn{width:42px;height:44px;border:0;background:none;color:#fff;font:700 1.35rem/1 'Nunito',sans-serif;cursor:pointer}
+    .prod-card.in-cart .prod-step{display:flex}
+    .prod-card.in-cart .prod-ftr .btn-primary{display:none}
+
+    /* cart bar */
+    .rd-cartbar{position:fixed;left:50%;bottom:22px;z-index:984;width:min(440px,calc(100vw - 200px));transform:translate(-50%,120px);visibility:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border:0;border-radius:18px;background:var(--navy);color:#fff;font:700 .98rem 'Nunito',sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(27,42,90,.32);transition:transform .3s cubic-bezier(.3,.9,.4,1),visibility .3s}
+    .rd-cartbar.show{transform:translate(-50%,0);visibility:visible}
+    .rd-cartbar b{color:var(--amber);font-weight:800}
+    .rd-cartbar span:last-child{display:flex;align-items:center;gap:6px}
+    .toast{bottom:92px}
+
+    /* cart */
+    .cart-ov,.pay-modal-ov,.rd-modal-ov{background:rgba(27,42,90,.5);backdrop-filter:none}
+    .cart-sb{width:min(430px,100vw);border-radius:26px 0 0 26px;overflow:hidden;box-shadow:none}
+    .cart-hd{padding:22px 22px 14px;border-bottom:0}
+    .cart-hd h3,.rd-modal-title,.pay-modal-head h3,.sub-form h3{font-family:'Nunito',sans-serif;font-weight:800;font-size:1.45rem;letter-spacing:-.01em}
+    .cart-x,.rd-modal-x,.pay-modal-close{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ui-mist);color:var(--navy);font-size:1rem;font-weight:700}
+    .cart-items-wrap{padding:0 22px}
+    .cart-item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ui-mist)}
+    .cart-item-img{width:64px;height:64px;border:0;border-radius:14px;background:#fff;padding:0}
+    .cart-item-name{font-weight:800;font-size:.95rem;line-height:1.3}
+    .cart-item-variant{background:none;padding:0;margin:0;color:var(--ui-soft);font-size:.85rem;font-weight:600;display:block}
+    .cart-item-price{font-weight:800;color:var(--navy);font-size:.95rem;margin:2px 0 0}
+    .cart-item-side{display:grid;justify-items:end;gap:2px}
+    .cart-item-qty{background:var(--navy);border-radius:12px;gap:0}
+    .cart-item-qty .qty-btn{width:36px;height:40px;border-radius:12px}
+    .cart-item-qty .qty-btn:hover{background:none}
+    .cart-item-qty .qty-num{color:#fff;font-weight:800}
+    .cart-item-remove{color:var(--ui-soft);font-size:.8rem;margin:0;padding:6px 4px}
+    .rd-subtag{display:inline-block;background:#FFF3D1;color:#8A5A00;font-size:.7rem;font-weight:800;padding:2px 9px;border-radius:99px;vertical-align:middle}
+    .cart-empty{padding:72px 20px}
+    .cart-empty-icon svg{width:92px;height:auto;margin:0 auto;color:var(--navy);display:block}
+    .cart-empty p{color:var(--ui-soft);font-size:1rem}
+    .cart-ft{padding:16px 22px 24px;padding-bottom:max(24px,env(safe-area-inset-bottom,24px));background:#fff;border-top:1px solid var(--ui-line);box-shadow:none}
+    .cart-sum-row{color:var(--ui-soft);font-size:.92rem}
+    .cart-sum-row.total{border:0;padding:0;align-items:baseline;font-size:1rem;font-weight:800}
+    .cart-sum-row.total span:last-child{font-size:1.7rem;letter-spacing:-.02em}
+    .cart-co-btn,.rd-modal-btn,.pay-share-btn,.pay-upi-btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 16px;border-radius:14px;background:var(--amber);color:var(--navy);font-size:1rem;font-weight:800;box-shadow:none}
+    .cart-co-btn:hover,.rd-modal-btn:hover,.pay-share-btn:hover,.pay-upi-btn:hover{background:#FFB91F;transform:none}
+
+    /* checkout */
+    .pay-upi-btn{display:block;min-height:0;padding:15px 14px;line-height:1.35}
+    .rd-modal,.pay-modal{border-radius:26px;box-shadow:none}
+    .rd-order-meta,.rd-choice-s,.rd-addr-text,.rd-loc-status{color:var(--ui-soft)}
+    .rd-choice{border:2px solid var(--ui-mist);background:#fff;border-radius:18px;padding:20px 12px}
+    .rd-choice:hover{border-color:var(--navy);transform:none}
+    .rd-choice-ic{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:15px;background:#FFF3D1;color:var(--navy)}
+    .rd-choice-ic svg{width:26px;height:26px}
+    .rd-choice-s{font-size:.84rem}
+    .rd-addr-opt{border:2px solid var(--ui-mist);border-radius:16px;padding:15px}
+    .rd-addr-opt:has(input:checked){border-color:var(--navy)}
+    .rd-addr-opt input{accent-color:var(--navy);width:18px;height:18px}
+    .rd-addr-input,.pay-utr-row input{border:1.5px solid var(--ui-line);border-radius:14px;background:#fff;font-size:1rem}
+    .rd-addr-input:focus,.pay-utr-row input:focus{border-color:var(--amber)}
+    .rd-loc-btn,.pay-attach{border:1.5px dashed #B9C2D3;background:#fff;border-radius:14px;min-height:50px}
+    .pay-modal-head{padding:24px 24px 0;text-align:left}
+    .pay-modal-head p{color:var(--ui-soft);font-size:.92rem}
+    .pay-modal-body{padding:0 24px 24px}
+    .pay-order-badge{justify-content:flex-start;background:var(--navy);border:0;border-radius:18px;padding:16px 20px}
+    .pob-items{color:#C9D1E4;font-size:.86rem}
+    .pob-total{color:var(--amber);font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+    .upi-id-box{background:var(--ui-mist);color:var(--navy);border-radius:14px;padding:14px;letter-spacing:0}
+    .upi-id-box:hover{filter:none;transform:none}
+    .pay-utr-row button{background:var(--ui-mist);border-radius:14px}
+    .pay-proof{background:var(--ui-mist);border-radius:14px}
+    .qr-wrap{background:#fff;border-color:var(--ui-line);border-radius:18px}
+
+    /* subscription */
+    .sub-plan{border:2px solid transparent;border-radius:20px;padding:20px}
+    .sub-plan.active{border-color:var(--navy);box-shadow:none}
+    .sub-title{font-weight:800;font-size:1.05rem}
+    .sub-plan p{font-size:.9rem;color:var(--ui-soft)}
+    .sub-save{background:#FFF3D1;color:#8A5A00;font-size:.74rem;font-weight:800;padding:3px 10px}
+    .sub-radio{width:22px;height:22px;border-color:#B9C2D3}
+    .sub-plan.active .sub-radio{background:var(--navy);border-color:var(--navy)}
+    .sub-plan.active .sub-radio::after{width:8px;height:8px;background:#fff}
+    .sub-form{border:0;border-radius:26px;padding:28px;box-shadow:none}
+    .sub-form>p{color:var(--ui-soft);font-size:.92rem}
+    .fg label{text-transform:none;letter-spacing:0;font-size:.9rem;margin-bottom:6px}
+    .fc{min-height:50px;border:1.5px solid var(--ui-line);border-radius:14px;background-color:#fff;padding:0 14px;font-size:1rem;font-weight:600;color:var(--navy)}
+    .fc::placeholder{color:#8A94A8;font-weight:500}
+    .sub-form .btn{min-height:54px;border-radius:14px;background:var(--amber);font-size:1rem;font-weight:800;padding:0 16px}
+    .sub-form .btn:hover{background:#FFB91F;filter:none;transform:none}
+
+    /* questions */
+    .faq-item{border:0;border-radius:16px}
+    .faq-item.open{box-shadow:none}
+    .faq-q{padding:17px 20px}
+    .faq-q span{font-size:.98rem}
+    .faq-a p{padding:0 20px 18px;font-size:.94rem}
+
+    .prod-step button:focus-visible,.price-chip:focus-visible,.rd-cartbar:focus-visible,.prod-ftr .btn:focus-visible,.filter-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+    @media(max-width:620px){
+      .prod-card{border-radius:18px;padding:8px}
+      .prod-img{height:136px;border-radius:12px}
+      .prod-badge{top:2px;left:2px;font-size:.68rem;padding:3px 9px}
+      .prod-body{padding:8px 4px 4px}
+      .prod-body h3{font-size:.95rem}
+      .prod-desc{font-size:.8rem;margin-bottom:10px}
+      .price-chips{gap:5px;margin-bottom:10px}
+      .price-chip,.price-chip:hover{min-height:36px;padding:0 9px;font-size:.78rem}
+      .prod-price{font-size:1.3rem;margin-bottom:10px}
+      .prod-ftr{flex-direction:column}
+      .prod-ftr .btn,.prod-step{flex:none;width:100%;min-height:44px;font-size:.86rem}
+      .prod-step{padding:0}
+      .rd-cartbar{left:14px;right:78px;bottom:14px;width:auto;min-height:50px;padding:0 16px;transform:translateY(110px);font-size:.92rem}
+      .rd-cartbar.show{transform:none}
+      .rd-cartbar.show~#rdChat:not(.rdc-open) .rdc-launch{padding:0 14.5px;gap:0}
+      .rd-cartbar.show~#rdChat .rdc-launch .rdc-label{max-width:0;opacity:0}
+      .cart-sb{width:100vw;border-radius:0}
+      .toast{white-space:normal;width:max-content;max-width:calc(100vw - 40px);text-align:center}
+    }
+    @media(prefers-reduced-motion:reduce){.rd-cartbar,.cart-sb{transition:none}}
+  </style>
 </head>
 
 <body>
@@ -3104,12 +3257,12 @@
       <div class="rd-order-meta"><span id="methodItems"></span> &bull; <b id="methodTotal"></b></div>
       <div class="rd-choice-row">
         <button class="rd-choice" onclick="chooseCOD()">
-          <div class="rd-choice-ic">&#x1F4B5;</div>
+          <div class="rd-choice-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></div>
           <div class="rd-choice-t">Cash on Delivery</div>
           <div class="rd-choice-s">Pay when it arrives</div>
         </button>
         <button class="rd-choice" onclick="choosePayOnline()">
-          <div class="rd-choice-ic">&#x1F4F1;</div>
+          <div class="rd-choice-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
           <div class="rd-choice-t">Pay Online</div>
           <div class="rd-choice-s">UPI / QR scan</div>
         </button>
@@ -3198,14 +3351,15 @@
       </div>
     </div>
   </div>
+  <button type="button" class="rd-cartbar" id="rdCartBar" onclick="openCart()"><span id="rdCartBarText"></span><span>View cart <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
   <div class="cart-ov" id="cartOverlay" onclick="closeCart()"></div>
   <div class="cart-sb" id="cartSidebar">
     <div class="cart-hd">
-      <h3>&#x1F6D2; Your Cart</h3><button class="cart-x" onclick="closeCart()">&#x2715;</button>
+      <h3>Your Cart</h3><button class="cart-x" onclick="closeCart()">&#x2715;</button>
     </div>
     <div class="cart-items-wrap" id="cartItems">
       <div class="cart-empty">
-        <div class="cart-empty-icon">&#x1F6D2;</div>
+        <div class="cart-empty-icon"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M27 20h16v11c0 5 11 8 11 18v38a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V49c0-10 11-13 11-18z" fill="#FFFDF6" stroke="currentColor" stroke-width="3"/><rect x="25" y="13" width="20" height="9" rx="3" fill="#F5A800"/><rect x="20" y="58" width="30" height="16" rx="4" fill="#F5A800"/><circle cx="29" cy="49" r="2" fill="#1B2A5A"/><circle cx="41" cy="49" r="2" fill="#1B2A5A"/></svg></div>
         <p>Your cart is empty.<br />Add products to get started!</p>
       </div>
     </div>
@@ -3401,7 +3555,7 @@
               Rangadurai share the same farms, sourcing networks, and quality standards - ensuring fresh, natural dairy
               every single day.
               <em>
-                "We run Sri Ranga Gaushala with love and responsibility, providing our cows a safe, caring environment
+                "We run Shree Ranga Gaushala with love and responsibility, providing our cows a safe, caring environment
                 where their well-being always comes first."
               </em>
             </div>
@@ -3505,14 +3659,11 @@
             <h3>A2 Cow Milk</h3>
             <p class="prod-desc">Fresh, natural A2 milk from native Indian breed cows. Zero mixing.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="500ml" data-price="50"
-                onclick="selectChip(this)">500ml - &#x20B9;50</span><span class="price-chip" data-label="1 Litre"
-                data-price="90" onclick="selectChip(this)">1 Litre - &#x20B9;90</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="openSubscribeModal(this.closest('.prod-card'))"><svg width="15" height="15" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 01-3.46 0" />
-                </svg> Add / Subscribe</button></div>
+                onclick="selectChip(this)" role="button" tabindex="0">500ml</span><span class="price-chip" data-label="1 Litre"
+                data-price="93" onclick="selectChip(this)" role="button" tabindex="0">1 Litre</span></div>
+            <div class="prod-price">&#x20B9;50</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="openSubscribeModal(this.closest('.prod-card'))">Add / Subscribe</button></div>
           </div>
         </div>
         <div class="prod-card reveal d1" data-cat="milk" data-name="Buffalo Milk"
@@ -3524,14 +3675,11 @@
             <h3>Buffalo Milk</h3>
             <p class="prod-desc">Rich, creamy buffalo milk, fresh every morning. Ideal for tea, curd and sweets.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="500ml" data-price="55"
-                onclick="selectChip(this)">500ml - &#x20B9;55</span><span class="price-chip" data-label="1 Litre"
-                data-price="110" onclick="selectChip(this)">1 Litre - &#x20B9;110</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="openSubscribeModal(this.closest('.prod-card'))"><svg width="15" height="15" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 01-3.46 0" />
-                </svg> Add / Subscribe</button></div>
+                onclick="selectChip(this)" role="button" tabindex="0">500ml</span><span class="price-chip" data-label="1 Litre"
+                data-price="110" onclick="selectChip(this)" role="button" tabindex="0">1 Litre</span></div>
+            <div class="prod-price">&#x20B9;55</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="openSubscribeModal(this.closest('.prod-card'))">Add / Subscribe</button></div>
           </div>
         </div>
         <div class="prod-card reveal d2" data-cat="milk" data-name="Milk Pouch (GoA2 &amp; RD Dairy)"
@@ -3545,13 +3693,10 @@
             <h3>Milk Pouch (GoA2 &amp; RD Dairy)</h3>
             <p class="prod-desc">Daily-use pouches from GoA2 &amp; RD Dairy - same pure A2 quality.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="500ml" data-price="50"
-                onclick="selectChip(this)">500ml - &#x20B9;50</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="openSubscribeModal(this.closest('.prod-card'))"><svg width="15" height="15" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                  <path d="M13.73 21a2 2 0 01-3.46 0" />
-                </svg> Add / Subscribe</button></div>
+                onclick="selectChip(this)" role="button" tabindex="0">500ml</span></div>
+            <div class="prod-price">&#x20B9;50</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="openSubscribeModal(this.closest('.prod-card'))">Add / Subscribe</button></div>
           </div>
         </div>
         <div class="prod-card reveal d3" data-cat="ghee" data-name="A2 Bilona Cow Ghee"
@@ -3563,12 +3708,13 @@
             <h3>A2 Bilona Cow Ghee</h3>
             <p class="prod-desc">Traditional Bilona method. Aromatic, golden, pure goodness.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="250g" data-price="350"
-                onclick="selectChip(this)">250g - &#x20B9;350</span><span class="price-chip" data-label="500g"
-                data-price="700" onclick="selectChip(this)">500g - &#x20B9;700</span><span class="price-chip"
-                data-label="1 Litre" data-price="1400" onclick="selectChip(this)">1 Litre - &#x20B9;1400</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="directAddToCart(this.closest('.prod-card'))">&#x1F6D2; Add to Cart</button><button
-                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">&#x26A1; Order Now</button>
+                onclick="selectChip(this)" role="button" tabindex="0">250g</span><span class="price-chip" data-label="500g"
+                data-price="700" onclick="selectChip(this)" role="button" tabindex="0">500g</span><span class="price-chip"
+                data-label="1 Litre" data-price="1400" onclick="selectChip(this)" role="button" tabindex="0">1 Litre</span></div>
+            <div class="prod-price">&#x20B9;350</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="directAddToCart(this.closest('.prod-card'))">Add to Cart</button><button
+                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">Order Now</button>
             </div>
           </div>
         </div>
@@ -3581,11 +3727,12 @@
             <h3>RD Dairy Paneer</h3>
             <p class="prod-desc">Soft, fresh paneer made daily from pure A2 milk. No additives.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="250g" data-price="200"
-                onclick="selectChip(this)">250g - &#x20B9;200</span><span class="price-chip" data-label="500g"
-                data-price="400" onclick="selectChip(this)">500g - &#x20B9;400</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="directAddToCart(this.closest('.prod-card'))">&#x1F6D2; Add to Cart</button><button
-                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">&#x26A1; Order Now</button>
+                onclick="selectChip(this)" role="button" tabindex="0">250g</span><span class="price-chip" data-label="500g"
+                data-price="400" onclick="selectChip(this)" role="button" tabindex="0">500g</span></div>
+            <div class="prod-price">&#x20B9;200</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="directAddToCart(this.closest('.prod-card'))">Add to Cart</button><button
+                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">Order Now</button>
             </div>
           </div>
         </div>
@@ -3598,11 +3745,12 @@
             <h3>RD Dairy Curd</h3>
             <p class="prod-desc">Naturally set, thick and creamy. Pure milk and traditional culture.</p>
             <div class="price-chips"><span class="price-chip selected" data-label="500g" data-price="75"
-                onclick="selectChip(this)">500g - &#x20B9;75</span><span class="price-chip" data-label="1 Litre"
-                data-price="150" onclick="selectChip(this)">1 Litre - &#x20B9;150</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="directAddToCart(this.closest('.prod-card'))">&#x1F6D2; Add to Cart</button><button
-                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">&#x26A1; Order Now</button>
+                onclick="selectChip(this)" role="button" tabindex="0">500g</span><span class="price-chip" data-label="1 Litre"
+                data-price="150" onclick="selectChip(this)" role="button" tabindex="0">1 Litre</span></div>
+            <div class="prod-price">&#x20B9;75</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="directAddToCart(this.closest('.prod-card'))">Add to Cart</button><button
+                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">Order Now</button>
             </div>
           </div>
         </div>
@@ -3614,12 +3762,13 @@
           <div class="prod-body">
             <h3>RD Dairy Butter</h3>
             <p class="prod-desc">Pure and creamy, churned fresh. Perfect on hot rotis and toast.</p>
-            <div class="price-chips"><span class="price-chip selected" data-label="500g" data-price="450"
-                onclick="selectChip(this)">500g - &#x20B9;450</span><span class="price-chip" data-label="1kg"
-                data-price="900" onclick="selectChip(this)">1kg - &#x20B9;900</span></div>
-            <div class="prod-ftr"><button class="btn btn-primary"
-                onclick="directAddToCart(this.closest('.prod-card'))">&#x1F6D2; Add to Cart</button><button
-                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">&#x26A1; Order Now</button>
+            <div class="price-chips"><span class="price-chip selected" data-label="500g" data-price="500"
+                onclick="selectChip(this)" role="button" tabindex="0">500g</span><span class="price-chip" data-label="1kg"
+                data-price="1000" onclick="selectChip(this)" role="button" tabindex="0">1kg</span></div>
+            <div class="prod-price">&#x20B9;500</div>
+            <div class="prod-ftr"><div class="prod-step"><button type="button" aria-label="One less" onclick="cardQty(this,-1)">&minus;</button><span></span><button type="button" aria-label="One more" onclick="cardQty(this,1)">+</button></div><button class="btn btn-primary"
+                onclick="directAddToCart(this.closest('.prod-card'))">Add to Cart</button><button
+                class="btn btn-outline" onclick="directOrderNow(this.closest('.prod-card'))">Order Now</button>
             </div>
           </div>
         </div>
@@ -4301,9 +4450,9 @@
 
       <!-- HEAD TEXT -->
       <div class="gal-head">
-        <div class="gal-tag">Sri Ranga Gaushala</div>
+        <div class="gal-tag">Shree Ranga Gaushala</div>
         <h2 class="gal-title">Where Every Cow Lives with <span>Love &amp; Dignity</span></h2>
-        <p class="gal-desc">At RD Dairy and Sri Ranga Gaushala, every life is cherished with compassion, freedom, and
+        <p class="gal-desc">At RD Dairy and Shree Ranga Gaushala, every life is cherished with compassion, freedom, and
           pure natural care rooted in tradition.</p>
       </div>
 
@@ -4323,7 +4472,7 @@
         <div class="gal-img-overlay">
           <div class="gal-overlay-text">
             <div class="gal-overlay-title">Every Cow Here Is Family</div>
-            <div class="gal-overlay-sub">Click to step into our world of love, freedom, and gentle care at Sri Ranga
+            <div class="gal-overlay-sub">Click to step into our world of love, freedom, and gentle care at Shree Ranga
               Gaushala →</div>
           </div>
           <div class="gal-cta-pill">
@@ -4737,7 +4886,6 @@
       if (!chip) { showToast('Please select a size first'); return; }
       addToCart(name, chip.label, chip.price, getFirstImg(card), true);
       showToast('Added to cart as subscription!');
-      setTimeout(function () { openCart(); }, 350);
     }
     function closeModalOverlay(e) {
       if (e && e.target !== document.getElementById('actionModal')) return;
@@ -4781,7 +4929,6 @@
       if (!chip) { showToast('Please select a size first'); return; }
       addToCart(name, chip.label, chip.price, getFirstImg(card));
       showToast('Added to cart!');
-      setTimeout(function () { openCart(); }, 350);
     }
     function directOrderNow(card) {
       var name = card.dataset.name;
@@ -4822,8 +4969,8 @@
       try { closeCart(); } catch (e) {}
       var items = currentCheckoutItems();
       var total = itemsTotal(items);
-      document.getElementById('methodTotal').textContent = 'Rs.' + total;
-      document.getElementById('methodItems').textContent = items.reduce(function(s,it){return s+it.qty;},0) + ' item(s)';
+      document.getElementById('methodTotal').textContent = rdInr(total);
+      document.getElementById('methodItems').textContent = items.reduce(function(s,it){return s+it.qty;},0) + ' items';
       document.getElementById('methodModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -4848,12 +4995,12 @@
       window._pendingMapLink = res.mapLink || '';
       var items = currentCheckoutItems();
       window._payAmount = itemsTotal(items);
-      document.getElementById('qrOrderTotal').textContent = 'Rs.' + itemsTotal(items);
-      document.getElementById('qrOrderItems').textContent = items.reduce(function(s,it){return s+it.qty;},0) + ' item(s)';
+      document.getElementById('qrOrderTotal').textContent = rdInr(itemsTotal(items));
+      document.getElementById('qrOrderItems').textContent = items.reduce(function(s,it){return s+it.qty;},0) + ' items';
       // reset the in-page reference field each time
       var ref = document.getElementById('payRefInput'); if (ref) ref.value = '';
       var err = document.getElementById('payRefErr'); if (err) err.style.display = 'none';
-      var amtEl = document.getElementById('payBtnAmt'); if (amtEl) amtEl.textContent = '\u20B9' + window._payAmount;
+      var amtEl = document.getElementById('payBtnAmt'); if (amtEl) amtEl.textContent = rdInr(window._payAmount);
       rdClearProof();
       document.getElementById('payModal').classList.add('open');
       document.body.style.overflow = 'hidden';
@@ -5108,12 +5255,13 @@
       if (mob) mob.textContent = total;
       if (total === 0) el.classList.add('hidden'); else el.classList.remove('hidden');
       renderCartItems();
+      syncCards();
     }
     function renderCartItems() {
       var wrap = document.getElementById('cartItems');
       var footer = document.getElementById('cartFooter');
       if (cart.length === 0) {
-        wrap.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">&#x1F6D2;</div><p>Your cart is empty.<br/>Add products to get started!</p></div>';
+        wrap.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon"><svg viewBox="0 0 70 100" aria-hidden="true"><path d="M27 20h16v11c0 5 11 8 11 18v38a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5V49c0-10 11-13 11-18z" fill="#FFFDF6" stroke="currentColor" stroke-width="3"/><rect x="25" y="13" width="20" height="9" rx="3" fill="#F5A800"/><rect x="20" y="58" width="30" height="16" rx="4" fill="#F5A800"/><circle cx="29" cy="49" r="2" fill="#1B2A5A"/><circle cx="41" cy="49" r="2" fill="#1B2A5A"/></svg></div><p>Your cart is empty.<br/>Add products to get started!</p></div>';
         footer.style.display = 'none'; return;
       }
       footer.style.display = 'block';
@@ -5121,25 +5269,50 @@
       for (var i = 0; i < cart.length; i++) {
         var it = cart[i];
         html += '<div class="cart-item">' +
-          '<img class="cart-item-img" src="' + it.img + '" alt="' + it.name + '" onerror="this.style.display=\'none\'"/>' +
+          '<img class="cart-item-img" src="' + it.img + '" alt="" onerror="this.style.visibility=\'hidden\'"/>' +
           '<div class="cart-item-info">' +
-          '<div class="cart-item-name">' + it.name + (it.isSub ? ' <span style="background:var(--amber);color:var(--navy);font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:99px;vertical-align:middle;">SUBSCRIPTION</span>' : '') + '</div>' +
-          '<div class="cart-item-variant">' + it.variant + (it.isSub ? ' &bull; Daily delivery' : '') + '</div>' +
-          '<div class="cart-item-price">Rs.' + it.price + ' each &nbsp;&bull;&nbsp; Total: Rs.' + (it.price * it.qty) + '</div>' +
-          '<div class="cart-item-qty">' +
-          '<button class="qty-btn" onclick="changeQty(' + it.id + ',-1)">&minus;</button>' +
+          '<div class="cart-item-name">' + it.name + '</div>' +
+          '<div class="cart-item-variant">' + it.variant + (it.isSub ? ' <span class="rd-subtag">Daily delivery</span>' : '') + '</div>' +
+          '<div class="cart-item-price">' + rdInr(it.price * it.qty) + '</div>' +
+          '</div><div class="cart-item-side"><div class="cart-item-qty">' +
+          '<button class="qty-btn" aria-label="One less" onclick="changeQty(' + it.id + ',-1)">&minus;</button>' +
           '<span class="qty-num">' + it.qty + '</span>' +
-          '<button class="qty-btn" onclick="changeQty(' + it.id + ',1)">+</button>' +
+          '<button class="qty-btn" aria-label="One more" onclick="changeQty(' + it.id + ',1)">+</button></div>' +
           '<button class="cart-item-remove" onclick="removeItem(' + it.id + ')">Remove</button>' +
-          '</div></div></div>';
+          '</div></div>';
       }
       wrap.innerHTML = html;
       var subtotal = 0, tq = 0;
       for (var j = 0; j < cart.length; j++) { subtotal += cart[j].price * cart[j].qty; tq += cart[j].qty; }
       document.getElementById('cartSummary').innerHTML =
-        '<div class="cart-sum-row"><span>' + tq + ' item' + (tq > 1 ? 's' : '') + '</span><span>Rs.' + subtotal + '</span></div>' +
-        '<div class="cart-sum-row total"><span>Total</span><span>Rs.' + subtotal + '</span></div>';
+        '<div class="cart-sum-row total"><span>Total, ' + tq + ' item' + (tq > 1 ? 's' : '') + '</span><span>' + rdInr(subtotal) + '</span></div>';
     }
+    /* ---------- app style helpers ---------- */
+    function rdInr(n) { return '\u20B9' + Number(n).toLocaleString('en-IN'); }
+    function cardLine(card) {
+      var chip = getSelectedChip(card), isSub = card.dataset.cat === 'milk';
+      return chip && cart.find(function (c) { return c.name === card.dataset.name && c.variant === chip.label && !!c.isSub === isSub; });
+    }
+    function cardQty(btn, delta) {
+      var line = cardLine(btn.closest('.prod-card'));
+      if (line) changeQty(line.id, delta);
+    }
+    // Shows the price of the chosen size, turns "Add" into a stepper once the item is in the cart
+    function syncCards() {
+      document.querySelectorAll('.prod-card').forEach(function (card) {
+        var chip = getSelectedChip(card), line = cardLine(card);
+        card.querySelector('.prod-price').textContent = rdInr(chip.price);
+        card.classList.toggle('in-cart', !!line);
+        card.querySelector('.prod-step span').textContent = line ? line.qty : '';
+        card.querySelectorAll('.price-chip').forEach(function (c) { c.setAttribute('aria-pressed', c.classList.contains('selected')); });
+      });
+      var q = cart.reduce(function (s, c) { return s + c.qty; }, 0);
+      document.getElementById('rdCartBar').classList.toggle('show', q > 0);
+      if (q) document.getElementById('rdCartBarText').innerHTML = q + (q > 1 ? ' items' : ' item') + ', <b>' + rdInr(itemsTotal(cart)) + '</b>';
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('price-chip')) { e.preventDefault(); selectChip(e.target); }
+    });
     function openCart() {
       document.getElementById('cartSidebar').classList.add('open');
       document.getElementById('cartOverlay').classList.add('open');
@@ -5207,6 +5380,7 @@
     function selectChip(chip) {
       chip.closest('.price-chips').querySelectorAll('.price-chip').forEach(function (c) { c.classList.remove('selected'); });
       chip.classList.add('selected');
+      syncCards();
     }
     function filterProducts(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
@@ -5323,37 +5497,9 @@
       return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     }
 
-    function handleAndroidInstall() {
-      if (rdIsStandalone()) { showToast('App is already installed 🎉'); return; }
-      if (rdIsIOS()) {
-        showToast('You\'re on an iPhone — please tap the iOS button instead.');
-        return;
-      }
-      // Android (or desktop Chrome): use the native install prompt if ready
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function (res) {
-          deferredPrompt = null;
-          if (res && res.outcome === 'accepted') showToast('Installing RD Dairy app…');
-        });
-      } else if (rdIsAndroid()) {
-        // prompt not available yet — guide them
-        showToast('Open your browser menu (⋮) and tap "Install app" / "Add to Home screen".');
-      } else {
-        // desktop
-        showToast('On your phone, open this site in Chrome and tap Install. On desktop, use the install icon in the address bar.');
-      }
-    }
-
-    function handleIosInstall() {
-      if (rdIsStandalone()) { showToast('App is already installed 🎉'); return; }
-      if (rdIsAndroid()) {
-        showToast('You\'re on an Android phone — please tap the Android button instead.');
-        return;
-      }
-      // iOS: Apple blocks programmatic install — show the Add to Home Screen steps
-      openIosModal();
-    }
+    // Both download buttons show the same capsule message, which fades by itself
+    function handleAndroidInstall() { showToast('App launching soon'); }
+    function handleIosInstall() { showToast('App launching soon'); }
 
     function openIosModal() {
       document.getElementById('iosInstallModal').classList.add('open');
@@ -5510,12 +5656,12 @@
     var A = {
       prices: {
         k: ["விலை","எவ்வளவு","ரேட்","price","cost","rate","how much","rs","₹","products","list","menu","vilai","evlo","evvalavu","enna vilai"],
-        t: "Here is our current price list:\n\n🥛 <b>A2 Cow Milk</b>: 500ml ₹50 · 1 Litre ₹90\n🥛 <b>Buffalo Milk</b>: 500ml ₹55 · 1 Litre ₹110\n🥛 <b>Milk Pouch</b> (GoA2 & RD Dairy): 500ml ₹50\n🧈 <b>A2 Bilona Ghee</b>: 250g ₹350 · 500g ₹700 · 1 Litre ₹1400\n🧀 <b>Paneer</b>: 250g ₹200 · 500g ₹400\n🥣 <b>Curd</b>: 500g ₹75 · 1 Litre ₹150\n🧈 <b>Butter</b>: 500g ₹450 · 1kg ₹900",
+        t: "Here is our current price list:\n\n🥛 <b>A2 Cow Milk</b>: 500ml ₹50 · 1 Litre ₹93\n🥛 <b>Buffalo Milk</b>: 500ml ₹55 · 1 Litre ₹110\n🥛 <b>Milk Pouch</b> (GoA2 & RD Dairy): 500ml ₹50\n🧈 <b>A2 Bilona Ghee</b>: 250g ₹350 · 500g ₹700 · 1 Litre ₹1400\n🧀 <b>Paneer</b>: 250g ₹200 · 500g ₹400\n🥣 <b>Curd</b>: 500g ₹75 · 1 Litre ₹150\n🧈 <b>Butter</b>: 500g ₹500 · 1kg ₹1000",
         a: [["See products","#products"],["Start subscription","#subscription"]]
       },
       milk: {
         k: ["பால்","பால் விலை","milk","milk price","milk rate","a2 milk price","litre","liter","1l","500ml","paal"],
-        t: "Our <b>A2 Cow Milk</b> is ₹50 for 500ml and ₹90 for 1 Litre, fresh from native Gir, Red Sindhi and Sahiwal cows. <b>Buffalo Milk</b> is ₹55 for 500ml and ₹110 for 1 Litre. Daily use <b>milk pouches</b> are ₹50 for 500ml.",
+        t: "Our <b>A2 Cow Milk</b> is ₹50 for 500ml and ₹93 for 1 Litre, fresh from native Gir, Red Sindhi and Sahiwal cows. <b>Buffalo Milk</b> is ₹55 for 500ml and ₹110 for 1 Litre. Daily use <b>milk pouches</b> are ₹50 for 500ml.",
         a: [["Subscribe for daily milk","#subscription"]]
       },
       ghee: {
@@ -5525,7 +5671,7 @@
       },
       paneer: { k:["பனீர்","paneer"], t:"Fresh <b>paneer</b> made daily from pure A2 milk: 250g ₹200 · 500g ₹400.", a:[["Order paneer","#products"]] },
       curd: { k:["தயிர்","curd","thayir","yogurt","yoghurt"], t:"Our <b>curd</b> is naturally set, thick and creamy: 500g ₹75 · 1 Litre ₹150.", a:[["Order curd","#products"]] },
-      butter: { k:["வெண்ணெய்","butter","vennai"], t:"Freshly churned <b>butter</b>, perfect on hot rotis: 500g ₹450 · 1kg ₹900.", a:[["Order butter","#products"]] },
+      butter: { k:["வெண்ணெய்","butter","vennai"], t:"Freshly churned <b>butter</b>, perfect on hot rotis: 500g ₹500 · 1kg ₹1000.", a:[["Order butter","#products"]] },
       delivery: {
         k: ["டெலிவரி","ஏரியா","இடம்","deliver","delivery","area","location","chennai","pincode","service","reach","delivery charge","delivery fee","charges","shipping"],
         t: "We deliver fresh every morning across <b>Chennai</b>. A delivery charge is added to your monthly bill, and our team shares the amount for your area when confirming your subscription.\n\nShare your area with our team on WhatsApp and we will confirm your slot.",
@@ -5567,7 +5713,7 @@
       farm: {
         w: 2,
         k: ["பண்ணை","மாடு","farm","visit","gaushala","cow","cows","directions","address","where are you"],
-        t: "You are welcome to visit <b>Sri Ranga Gaushala</b>, our farm at No 7, RD Dairy & GoA2 Dairy Farm, Chennai. Please call ahead so we can plan a good time for you.",
+        t: "You are welcome to visit <b>Shree Ranga Gaushala</b>, our farm at No 7, RD Dairy & GoA2 Dairy Farm, Chennai. Please call ahead so we can plan a good time for you.",
         a: [["Schedule a visit","wa:Hi RD Dairy! I would like to visit the farm."],["See cow gallery","cow-life-gallery.html"]]
       },
       contact: {
@@ -5588,8 +5734,8 @@
       },
       app: {
         k: ["app","install","download","android","iphone","ios"],
-        t: "You can install the RD Dairy app from the <b>Download App</b> buttons at the top of the page. On iPhone, open this site in Safari, tap <b>Share</b> and then <b>Add to Home Screen</b>.",
-        a: [["Go to top","#home"]]
+        t: "The <b>RD Dairy app</b> is launching soon on Android and iPhone. Until then, you can order right here on our website.",
+        a: [["See products","#products"]]
       },
       greet: {
         k: ["வணக்கம்","hi","hello","hey","vanakkam","good morning","good evening","namaste"],
@@ -5600,12 +5746,12 @@
     };
     /* ---------- TAMIL REPLIES (used when the customer writes in Tamil) ---------- */
     var TA = {
-      prices: "எங்கள் தற்போதைய விலை பட்டியல்:\n\n🥛 <b>A2 பசும் பால்</b>: 500ml ₹50 · 1 லிட்டர் ₹90\n🥛 <b>பால் பாக்கெட்</b> (GoA2 & RD Dairy): 500ml ₹50\n🧈 <b>A2 பிலோனா நெய்</b>: 250g ₹350 · 500g ₹700 · 1 லிட்டர் ₹1400\n🧀 <b>பனீர்</b>: 250g ₹200 · 500g ₹400\n🥣 <b>தயிர்</b>: 500g ₹75 · 1 லிட்டர் ₹150\n🧈 <b>வெண்ணெய்</b>: 500g ₹450 · 1kg ₹900",
-      milk: "எங்கள் <b>A2 பசும் பால்</b>: 500ml ₹50, 1 லிட்டர் ₹90. கிர், ரெட் சிந்தி, சாஹிவால் நாட்டு மாடுகளிடமிருந்து தினமும் புதிதாக. தினசரி பயன்பாட்டுக்கான <b>பால் பாக்கெட்</b> 500ml ₹50.",
+      prices: "எங்கள் தற்போதைய விலை பட்டியல்:\n\n🥛 <b>A2 பசும் பால்</b>: 500ml ₹50 · 1 லிட்டர் ₹93\n🥛 <b>பால் பாக்கெட்</b> (GoA2 & RD Dairy): 500ml ₹50\n🧈 <b>A2 பிலோனா நெய்</b>: 250g ₹350 · 500g ₹700 · 1 லிட்டர் ₹1400\n🧀 <b>பனீர்</b>: 250g ₹200 · 500g ₹400\n🥣 <b>தயிர்</b>: 500g ₹75 · 1 லிட்டர் ₹150\n🧈 <b>வெண்ணெய்</b>: 500g ₹500 · 1kg ₹1000",
+      milk: "எங்கள் <b>A2 பசும் பால்</b>: 500ml ₹50, 1 லிட்டர் ₹93. கிர், ரெட் சிந்தி, சாஹிவால் நாட்டு மாடுகளிடமிருந்து தினமும் புதிதாக. தினசரி பயன்பாட்டுக்கான <b>பால் பாக்கெட்</b> 500ml ₹50.",
       ghee: "பாரம்பரிய பிலோனா முறையில் தயாரிக்கும் எங்கள் <b>A2 பிலோனா நெய்</b>: நல்ல மணமும் பொன்னிறமும் கொண்டது.\n\n250g ₹350 · 500g ₹700 · 1 லிட்டர் ₹1400",
       paneer: "தூய A2 பாலில் தினமும் தயாரிக்கும் புதிய <b>பனீர்</b>: 250g ₹200 · 500g ₹400.",
       curd: "இயற்கையாக உறைய வைத்த கெட்டியான <b>தயிர்</b>: 500g ₹75 · 1 லிட்டர் ₹150.",
-      butter: "புதிதாகக் கடைந்த <b>வெண்ணெய்</b>, சூடான சப்பாத்திக்கு ஏற்றது: 500g ₹450 · 1kg ₹900.",
+      butter: "புதிதாகக் கடைந்த <b>வெண்ணெய்</b>, சூடான சப்பாத்திக்கு ஏற்றது: 500g ₹500 · 1kg ₹1000.",
       delivery: "<b>சென்னை</b> முழுவதும் தினமும் காலையில் புதிதாக டெலிவரி செய்கிறோம். டெலிவரி கட்டணம் உங்கள் மாதாந்திர பில்லில் சேர்க்கப்படும்; உங்கள் பகுதிக்கான தொகையை சந்தா உறுதிசெய்யும் போது எங்கள் குழு தெரிவிக்கும்.\n\nஉங்கள் பகுதியை WhatsApp இல் அனுப்புங்கள், உடனே உறுதிசெய்கிறோம்.",
       subscribe: "தொடங்குவது மிக எளிது! <b>தினசரி</b>, <b>ஒரு நாள் விட்டு ஒரு நாள்</b> அல்லது <b>உங்கள் விருப்ப நாட்கள்</b> தேர்வு செய்து, பெயர், WhatsApp எண், முகவரி கொடுத்தால் 24 மணி நேரத்தில் WhatsApp இல் உறுதிசெய்கிறோம்.\n\nஎப்போது வேண்டுமானாலும் நிறுத்தி வைக்கலாம், அளவையும் முகவரியையும் மாற்றலாம்.",
       pause: "நிச்சயமாக! <b>+91 90805 02101</b> க்கு அழைக்கவும் அல்லது WhatsApp செய்யவும், உடனே நிறுத்தி வைக்கிறோம்.\n\nடெலிவரிக்கு <b>முந்தைய நாள் இரவு 8:30 மணிக்குள்</b> தெரிவித்தால், மறுநாள் காலை டெலிவரி சரியாக மாற்றப்படும்.",
@@ -5617,7 +5763,7 @@
       contact: "எங்கள் குழு உதவத் தயாராக உள்ளது:\n\n📞 அழைப்பு / WhatsApp: <b>+91 90805 02101</b> (காலை 6 முதல் இரவு 8 வரை, எல்லா நாட்களும்)\n✉️ மின்னஞ்சல்: <b>rddairy14@gmail.com</b>\n📸 Instagram: <b>@rd_dairy_chennai</b>",
       orders: "உங்கள் ஆர்டர்களை <b>My Orders</b> பகுதியில் பார்க்கலாம். டெலிவரியில் ஏதேனும் சிக்கல் இருந்தால் WhatsApp இல் தெரிவியுங்கள், உடனே சரிசெய்கிறோம்.",
       storage: "சுவை மாறாமல் இருக்க, பால் வந்தவுடன் குளிர்சாதனப் பெட்டியில் வைத்து, காய்ச்சி அருந்துங்கள். ஓரிரு நாட்களுக்குள் பயன்படுத்துவது சிறந்தது.",
-      app: "பக்கத்தின் மேலே உள்ள <b>Download App</b> பொத்தான்கள் மூலம் RD Dairy செயலியை நிறுவலாம். iPhone இல் Safari இல் திறந்து <b>Share</b>, பிறகு <b>Add to Home Screen</b> அழுத்துங்கள்.",
+      app: "<b>RD Dairy செயலி</b> விரைவில் Android மற்றும் iPhone இல் வெளியாகிறது. அதுவரை எங்கள் இணையதளத்திலேயே ஆர்டர் செய்யலாம்.",
       greet: "வணக்கம்! 🙏 நான் RD Dairy உதவியாளர். A2 பால், விலை, டெலிவரி, சந்தா பற்றி தமிழிலேயே கேளுங்கள்.",
       thanks: "மகிழ்ச்சி! 😊 வேறு ஏதாவது தெரிந்துகொள்ள வேண்டுமா?",
       unknown: "இதற்கு எங்கள் குழுவே சரியான பதில் தரும். காலை 6 முதல் இரவு 8 வரை WhatsApp இல் பதிலளிப்பார்கள்.\n\nஇதற்கிடையில், நான் உடனே உதவக்கூடியவை 👇"
